@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { Building2, GraduationCap, Lock, Mail, AlertCircle, ArrowRight } from 'lucide-react';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -36,84 +37,107 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="max-w-md mx-auto px-4 py-10">
-      <div className="border border-slate-200 bg-white p-6 sm:p-8">
-        <h1 className="text-2xl font-semibold text-slate-900">Log in</h1>
-        <p className="mt-1 text-sm text-slate-600">Sign in to your UniStay account.</p>
+    <div className="max-w-md mx-auto px-4 py-12">
+      <div className="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm space-y-6">
+        
+        <div className="text-center space-y-2">
+          <div className="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center mx-auto shadow-md shadow-blue-500/20">
+            <Building2 className="w-6 h-6" />
+          </div>
+          <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+            Sign In to Uni<span className="text-blue-600">Stay</span>
+          </h1>
+          <p className="text-xs text-slate-500">
+            Access your YMCA Faridabad student accommodation dashboard
+          </p>
+        </div>
 
         {error && (
-          <p role="alert" className="mt-4 border border-red-300 bg-red-50 p-3 text-sm text-red-700">
-            {error}
-          </p>
+          <div className="p-3 bg-red-50 text-red-700 text-xs font-semibold rounded-xl border border-red-200 flex items-center space-x-2">
+            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <span>{error}</span>
+          </div>
         )}
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-sm font-medium text-slate-700">
-              Email address
+            <label className="block text-xs font-bold text-slate-700 mb-1">
+              Email Address
             </label>
-            <input
-              id="login-email"
-              type="email"
-              required
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none"
-            />
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <Mail className="w-4 h-4" />
+              </div>
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="student@unistay.com"
+                className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
           </div>
 
           <div>
-            <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">
+            <label className="block text-xs font-bold text-slate-700 mb-1">
               Password
             </label>
-            <input
-              id="login-password"
-              type="password"
-              required
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 w-full border border-slate-300 px-3 py-2 text-sm focus:border-blue-700 focus:outline-none"
-            />
+            <div className="relative">
+              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
+                <Lock className="w-4 h-4" />
+              </div>
+              <input
+                type="password"
+                required
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full pl-9 pr-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              />
+            </div>
           </div>
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full border border-blue-700 bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800 disabled:opacity-50"
+            className="w-full py-2.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm rounded-xl shadow-md transition-colors disabled:opacity-50"
           >
-            {loading ? 'Signing in...' : 'Log in'}
+            {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-200 pt-4">
-          <p className="text-sm font-medium text-slate-700">Demo accounts</p>
-          <div className="mt-2 flex flex-wrap gap-3 text-sm">
+        {/* Demo Accounts Pill */}
+        <div className="pt-2 border-t border-slate-100 space-y-2">
+          <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block text-center">
+            Instant Demo Logins
+          </span>
+          <div className="grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => handleQuickLogin('student')}
-              className="text-blue-700 underline"
+              className="py-1.5 px-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700"
             >
-              Fill student login
+              🎓 YMCA Student
             </button>
             <button
               type="button"
               onClick={() => handleQuickLogin('owner')}
-              className="text-blue-700 underline"
+              className="py-1.5 px-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-semibold text-slate-700"
             >
-              Fill owner login
+              🏢 PG Owner
             </button>
           </div>
         </div>
 
-        <p className="mt-6 text-sm text-slate-600">
-          Don&apos;t have an account?{' '}
-          <Link to="/register" className="text-blue-700 underline">
-            Sign up
+        <p className="text-center text-xs text-slate-500">
+          Don't have an account?{' '}
+          <Link to="/register" className="font-bold text-blue-600 hover:underline">
+            Sign up here
           </Link>
         </p>
+
       </div>
-    </main>
+    </div>
   );
 }
